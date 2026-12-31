@@ -1,5 +1,6 @@
 <%
 encodeURLAndEscape = function(url){
-	return encodeURI(url).replace(/&/,"%26").replace(/</,"%3C").replace(/>/,"%3E").replace(/'/,"%27").replace(/"/,"%22") ;
+	// Hexo 4 and later return encoded permalinks: undo the second encoding of their % signs (issue #57)
+	return encodeURI(url).replace(/%25(?=[0-9a-f]{2})/gi,"%").replace(/&/,"%26").replace(/</,"%3C").replace(/>/,"%3E").replace(/'/,"%27").replace(/"/,"%22") ;
 }
 %>
